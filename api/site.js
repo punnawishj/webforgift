@@ -12,5 +12,5 @@ export default async function handler(req, res) {
     if (String(password) !== secret) return res.status(401).json({ error: 'wrong password' });
   }
   const base = `${env.SUPABASE_URL.replace(/\/$/, '')}/storage/v1/object/public/surprise/`;
-  res.status(200).json({ ...data, photos: data.photos.map(p => ({ url: base + p.path, caption: p.caption })) });
+  res.status(200).json({ ...data, audioUrl: data.audio ? base + data.audio : '', photos: data.photos.map(p => ({ url: base + p.path, caption: p.caption })) });
 }

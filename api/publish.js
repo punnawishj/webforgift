@@ -21,7 +21,7 @@ function clean(d = {}, admin = false) {
     to: text(d.to, 40), from: text(d.from, 40), title: text(d.title, 80),
     message: text(d.message, 1500),
     date: date(d.date), target: date(d.target), targetLabel: text(d.targetLabel, 60),
-    youtube: admin ? video(d.youtube) : '', clip: video(d.clip),
+    youtube: admin ? video(d.youtube) : '', audio: admin && /^[0-9a-f-]{36}\.(mp3|m4a|aac|wav)$/.test(d.audio) ? d.audio : '', clip: video(d.clip),
     password: text(d.password, 20).replace(/\D/g, '').slice(0, 8), hint: text(d.hint, 80),
     age: Math.min(120, Math.max(0, parseInt(d.age) || 0)),
     words: list(d.words, 9, 20), cards: list(d.cards, 6, 80), notes: list(d.notes, 8, 200),
@@ -29,7 +29,7 @@ function clean(d = {}, admin = false) {
     speedMsg: text(d.speedMsg, 120), ask: text(d.ask, 80), quiz: quiz(d.quiz),
     photos: (Array.isArray(d.photos) ? d.photos : []).filter(p => /^[0-9a-f-]{36}\.(jpg|gif|mp4|webm|mov)$/.test(p?.path))
       .filter(p => admin || !/(mp4|webm|mov)$/.test(p.path) || ++videos <= 2)
-      .slice(0, admin ? 200 : 10)
+      .slice(0, admin ? 100 : 10)
       .map(p => ({ path: p.path, caption: text(p.caption, 60) })),
   };
 }
