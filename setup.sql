@@ -19,5 +19,5 @@ create table if not exists public.shop_login_attempts (
 alter table public.shop_login_attempts enable row level security;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('surprise', 'surprise', true, 20971520, array['image/jpeg', 'image/gif', 'video/mp4', 'video/webm', 'video/quicktime'])
+values ('surprise', 'surprise', true, 20971520, array['image/jpeg', 'image/gif', 'video/mp4', 'video/webm', 'video/quicktime', 'audio/mpeg', 'audio/mp4', 'audio/aac', 'audio/wav'])
 on conflict (id) do update set file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
