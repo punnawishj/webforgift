@@ -372,7 +372,7 @@ body:not(.admin) .custom-only{display:none}
       <label for="promoEnd">ถึงวันที่ (นับถอยหลังจนจบวันนั้น)</label><input id="promoEnd" type="date"><div class="hint" id="promoEndText"></div>
       <h3 style="margin-top:20px">ราคาแพ็กเกจ (บาท)</h3>
       <div class="hint">ราคาโปรจะแสดงเมื่อเปิดโปรโมชั่นและยังไม่หมดเวลา โดยขีดฆ่าราคาปกติ เว้นว่าง = ไม่ลด</div>
-      <div class="pricegrid"><span></span><span>ราคาปกติ</span><span>ราคาโปร</span><span>ทำเอง</span><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="base_diy" placeholder="49" aria-label="ราคาปกติ ทำเอง"><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="sale_diy" aria-label="ราคาโปร ทำเอง"><span>Custom เลือกสี</span><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="base_color" placeholder="189" aria-label="ราคาปกติ Custom เลือกสี"><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="sale_color" aria-label="ราคาโปร Custom เลือกสี"><span>Custom จัดเต็ม</span><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="base_full" placeholder="329" aria-label="ราคาปกติ Custom จัดเต็ม"><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="sale_full" aria-label="ราคาโปร Custom จัดเต็ม"><span>Custom + 3D</span><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="base_d3" placeholder="449" aria-label="ราคาปกติ Custom + 3D"><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="sale_d3" aria-label="ราคาโปร Custom + 3D"></div>
+      <div class="pricegrid"><span></span><span>ราคาปกติ</span><span>ราคาโปร</span><span>ทำเอง</span><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="base_diy" placeholder="49" aria-label="ราคาปกติ ทำเอง"><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="sale_diy" aria-label="ราคาโปร ทำเอง"><span>Custom เลือกสี</span><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="base_color" placeholder="89" aria-label="ราคาปกติ Custom เลือกสี"><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="sale_color" aria-label="ราคาโปร Custom เลือกสี"><span>Custom จัดเต็ม</span><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="base_full" placeholder="329" aria-label="ราคาปกติ Custom จัดเต็ม"><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="sale_full" aria-label="ราคาโปร Custom จัดเต็ม"><span>Custom + 3D</span><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="base_d3" placeholder="449" aria-label="ราคาปกติ Custom + 3D"><input type="number" min="1" max="100000" step="1" inputmode="numeric" id="sale_d3" aria-label="ราคาโปร Custom + 3D"></div>
       <button type="button" class="btn" id="saveSettings" style="margin-top:14px">บันทึก</button>
       <div class="hint" id="settingsMsg" role="status"></div>
     </form>
@@ -396,7 +396,7 @@ body:not(.admin) .custom-only{display:none}
   </section>
   <section class="builder">
     <form id="form" class="card" onsubmit="return false">
-      <div class="adminbar" id="adminbar" hidden><b>สร้างเว็บให้ลูกค้า (ไม่ต้องแนบสลิป)</b><div class="hint">ติ๊กฉาก 3D ได้ในรายการลูกเล่นด้านล่าง (เลือกธีมให้ตรง เช่น สงกรานต์มีสาดน้ำ 3D)</div><label><input type="checkbox" id="useColor" style="width:auto"> กำหนดโทนสีเอง</label> <input type="color" id="color" value="#d6336c" aria-label="โทนสี"></div>
+      <div class="adminbar" id="adminbar" hidden><b>สร้างเว็บให้ลูกค้า (ไม่ต้องแนบสลิป)</b><label for="slug">ตั้งชื่อลิงก์ (ไม่ใส่ = สุ่มให้)</label><input id="slug" maxlength="40" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="เช่น poon-and-sun"><div class="hint" id="slugHint"></div><div class="hint">ติ๊กฉาก 3D ได้ในรายการลูกเล่นด้านล่าง (เลือกธีมให้ตรง เช่น สงกรานต์มีสาดน้ำ 3D)</div><label><input type="checkbox" id="useColor" style="width:auto"> กำหนดโทนสีเอง</label> <input type="color" id="color" value="#d6336c" aria-label="โทนสี"></div>
       <label for="to">ชื่อผู้รับ *</label><input id="to" maxlength="40" placeholder="เช่น ที่รัก / คุณแม่ / เพื่อนรัก">
       <label for="title">หัวข้อ</label><input id="title" maxlength="80">
       <label for="message">ข้อความจากใจ *</label><textarea id="message" rows="5" maxlength="1500" placeholder="พิมพ์สิ่งที่อยากบอก..."></textarea>
@@ -438,7 +438,7 @@ body:not(.admin) .custom-only{display:none}
   </section>
   <section id="price">
     <h2>ราคาและแพ็กเกจ</h2>
-    <div class="pricing"><div class="card plan"><h3>ทำเองตามเทมเพลต</h3><div class="price" data-plan="diy"><span class="price-n">49</span> บาท</div><ul><li>กรอกและจ่ายบนหน้าเว็บ ได้ลิงก์ทันที</li><li>ใส่รูป / GIF / วิดีโอได้ 10 ไฟล์</li></ul><a class="btn" href="#make">เริ่มทำเลย</a></div><div class="card plan"><h3>Custom เลือกสี</h3><div class="price" data-plan="color">189 บาท</div><ul><li>เลือกโทนสีได้</li><li>ใส่รูปได้ 30 รูป</li><li>ใส่เพลงจาก YouTube ได้</li><li>เลือกลูกเล่นที่มีให้ได้</li><li>ได้รับใน 1-2 วัน</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a></div><div class="card plan"><h3>Custom จัดเต็ม</h3><div class="price" data-plan="full">329 บาท</div><ul><li>เลือกโทนสีได้</li><li>ใส่รูปได้ไม่จำกัด</li><li>ใส่เพลงจาก YouTube ได้</li><li>กำหนดลูกเล่นเพิ่มเติมเองได้</li><li>ครีเอตเองได้ทั้งหมด</li><li>ทำตามคิว</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a></div><div class="card plan star"><div class="tag">พิเศษสุด</div><h3>Custom + พิพิธภัณฑ์ 3D</h3><div class="price" data-plan="d3">449 บาท</div><ul><li>ทุกอย่างในแบบ Custom จัดเต็ม</li><li>มีพิพิธภัณฑ์ 3D เดินจูงมือชมรูป</li><li>เลือกฉาก 3D อื่นได้ (สาดน้ำ ลอยกระทง จุดพลุ รับปริญญา)</li><li>ทำตามคิว</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a><button type="button" class="link" id="museumDemo">▶ ลองเดินพิพิธภัณฑ์</button></div></div>
+    <div class="pricing"><div class="card plan"><h3>ทำเองตามเทมเพลต</h3><div class="price" data-plan="diy"><span class="price-n">49</span> บาท</div><ul><li>กรอกและจ่ายบนหน้าเว็บ ได้ลิงก์ทันที</li><li>ใส่รูป / GIF / วิดีโอได้ 10 ไฟล์</li></ul><a class="btn" href="#make">เริ่มทำเลย</a></div><div class="card plan"><h3>Custom เลือกสี</h3><div class="price" data-plan="color">89 บาท</div><ul><li>เลือกโทนสีได้</li><li>ใส่รูปได้ 30 รูป</li><li>ใส่เพลงจาก YouTube ได้</li><li>เลือกลูกเล่นที่มีให้ได้</li><li>ทำตามคิว</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a></div><div class="card plan"><h3>Custom จัดเต็ม</h3><div class="price" data-plan="full">329 บาท</div><ul><li>เลือกโทนสีได้</li><li>ใส่รูปได้ไม่จำกัด</li><li>ใส่เพลงจาก YouTube ได้</li><li>กำหนดลูกเล่นเพิ่มเติมเองได้</li><li>ครีเอตเองได้ทั้งหมด</li><li>ทำตามคิว</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a></div><div class="card plan star"><div class="tag">พิเศษสุด</div><h3>Custom + พิพิธภัณฑ์ 3D</h3><div class="price" data-plan="d3">449 บาท</div><ul><li>ทุกอย่างในแบบ Custom จัดเต็ม</li><li>มีพิพิธภัณฑ์ 3D เดินจูงมือชมรูป</li><li>เลือกฉาก 3D อื่นได้ (สาดน้ำ ลอยกระทง จุดพลุ รับปริญญา)</li><li>ทำตามคิว</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a><button type="button" class="link" id="museumDemo">▶ ลองเดินพิพิธภัณฑ์</button></div></div>
     <div class="card rush"><h3>⚡ ลัดคิว ได้รับภายในวัน +150 บาท</h3><p>บวกเพิ่มจากราคาแพ็กเกจที่สั่ง ทักไลน์เช็กคิวก่อนนะ หากวันไหนคิวเต็มร้านจะแจ้งล่วงหน้า</p><a class="btn line lineBtn" target="_blank" rel="noopener" style="margin-top:10px">เช็กคิวทางไลน์</a></div>
   </section>
   <section>
@@ -2678,7 +2678,7 @@ $('#copy').onclick = async () => {
 /* ---------- โปรโมชั่น + ลิงก์ท้ายหน้า + โชว์เคส 3D ---------- */
 const thaiDate = d => new Date(d + 'T12:00:00+07:00').toLocaleDateString('th-TH', { day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Bangkok' });
 let promoTimer, payAmount;
-const PLANS = { diy:49, color:189, full:329, d3:449 };
+const PLANS = { diy:49, color:89, full:329, d3:449 };
 const promoLive = p => !!(p?.on && p.title && (!p.end || Date.now() <= Date.parse(p.end + 'T23:59:59+07:00')));
 function showPrices(s) {
   const live = promoLive(s.promo);
@@ -2752,6 +2752,12 @@ if (ADMIN) {
     endText();
   };
   document.body.classList.add('admin');
+  const SLUG = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
+  const slugHint = () => {
+    const v = $('#slug').value = $('#slug').value.toLowerCase().replace(/\s+/g, '-');
+    $('#slugHint').textContent = !v ? 'ใช้ a-z, ตัวเลข และขีดกลาง 3-40 ตัว' : SLUG.test(v) ? `ลิงก์จะเป็น ${location.origin}/s/${v}` : 'ใช้ได้แค่ a-z, ตัวเลข, ขีดกลาง 3-40 ตัว ห้ามขึ้นต้นหรือลงท้ายด้วยขีด';
+  };
+  $('#slug').oninput = slugHint; slugHint();
   $('#promoEnd').oninput = endText;
   $('#loginForm').onsubmit = async e => {
     e.preventDefault(); $('#loginBtn').disabled = true; $('#loginErr').textContent = '';
@@ -2771,13 +2777,14 @@ if (ADMIN) {
   $('#buyBtn').textContent = 'สร้างลิงก์ให้ลูกค้า';
   $('#buyBtn').onclick = async () => {
     const d = current(), err = $('#formErr');
-    const bad = problem(d) || (!cfg.live && 'ยังตั้งค่าระบบไม่ครบ (โหมดทดลอง)');
+    const slug = val('slug');
+    const bad = (slug && !SLUG.test(slug) && 'ชื่อลิงก์ไม่ถูกต้อง') || problem(d) || (!cfg.live && 'ยังตั้งค่าระบบไม่ครบ (โหมดทดลอง)');
     if (bad) return err.textContent = bad;
     err.textContent = 'กำลังอัปโหลด...'; $('#buyBtn').disabled = true;
     try {
       await api({ action:'check' });
       await uploadAll();
-      const { id } = await post('/api/publish', { adminToken:token, data:{ ...current(), photos:photos.map(p => ({ path:p.path, caption:p.caption })) } });
+      const { id } = await post('/api/publish', { adminToken:token, slug, data:{ ...current(), photos:photos.map(p => ({ path:p.path, caption:p.caption })) } });
       err.textContent = '';
       $('#link').value = `${location.origin}/s/${id}`;
       $('#payLive').hidden = true; $('#payDemo').hidden = true; $('#paySend').hidden = true; $('#done').hidden = false; $('#payErr').textContent = '';
