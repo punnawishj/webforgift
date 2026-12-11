@@ -37,15 +37,18 @@ function clean(d = {}, admin = false) {
 export default async function handler(req, res) {
   const fail = (code, error) => res.status(code).json({ error });
   if (req.method !== 'POST' || !ready()) return fail(400, 'ระบบยังไม่พร้อม');
-  const { data, slip, adminToken, amount } = req.body || {};
+  const { data, slip, adminToken, amount, slug } = req.body || {};
   const admin = isAdmin(adminToken);
   if (adminToken !== undefined && !admin) return fail(401, 'กรุณาเข้าสู่ระบบใหม่');
   const site = clean(data, admin);
   if (!site.to || !site.message) return fail(400, 'กรุณากรอกชื่อผู้รับและข้อความ');
   if (site.features.includes('lock') && !site.password) return fail(400, 'กรุณาตั้งรหัสผ่าน');
   if (admin) {
-    const id = crypto.randomBytes(9).toString('base64url');
+    // ตั้งชื่อลิงก์เองได้เฉพาะหลังบ้าน
+    if (slug && !/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(slug)) return fail(400, 'ชื่อลิงก์ไม่ถูกต้อง');
+    const id = slug || crypto.randomBytes(9).toString('base64url');
     const ins = await sb('/rest/v1/surprise_sites', { method: 'POST', body: JSON.stringify({ id, data: site, trans_ref: `shop-${id}`, amount: 0 }) });
+    if (ins.status === 409) return fail(409, 'ชื่อลิงก์นี้ถูกใช้แล้ว กรุณาตั้งชื่ออื่น');
     return ins.ok ? res.status(200).json({ id }) : fail(500, 'บันทึกเว็บไม่สำเร็จ');
   }
   if (typeof slip !== 'string' || !slip) return fail(400, 'กรุณาแนบสลิป');

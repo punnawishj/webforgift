@@ -30,7 +30,7 @@ export async function readSettings() {
 }
 
 // ราคา: หลังบ้านกำหนดได้ ถ้าไม่ได้ตั้งใช้ค่าเริ่มต้น (แพ็กเกจทำเองใช้ PRICE ใน Vercel)
-export const PLANS = { diy: 49, color: 189, full: 329, d3: 449 };
+export const PLANS = { diy: 49, color: 89, full: 329, d3: 449 };
 export const normalPrice = (s, k) => s.prices?.[k] || (k === 'diy' ? price() : PLANS[k]);
 export const promoLive = (p, at) => !!(p?.on && p.title && (!p.end || at <= Date.parse(p.end + 'T23:59:59+07:00')));
 export function priceNow(s, k, at = Date.now()) {
