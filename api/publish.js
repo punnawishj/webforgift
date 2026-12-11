@@ -64,14 +64,29 @@ export default async function handler(req, res) {
   form.append('files', new Blob([Buffer.from(slip, 'base64')], { type: 'image/jpeg' }), 'slip.jpg');
   form.append('amount', String(due));
   form.append('log', 'true'); // ให้ SlipOK กันสลิปซ้ำและเช็กบัญชีผู้รับ
-  const r = await fetch(`https://api.slipok.com/api/line/apikey/${env.SLIPOK_BRANCH_ID}`, {
-    method: 'POST', headers: { 'x-authorization': env.SLIPOK_API_KEY }, body: form,
-  });
-  const out = await r.json().catch(() => ({}));
+  // รับได้ทั้งเลขสาขา หรือเผลอวาง API URL ทั้งเส้นมา
+  const branch = String(env.SLIPOK_BRANCH_ID).trim().replace(/\/+$/, '').split('/').pop();
+  let r, out;
+  try {
+    r = await fetch(`https://api.slipok.com/api/line/apikey/${branch}`, {
+      method: 'POST', headers: { 'x-authorization': String(env.SLIPOK_API_KEY).trim() }, body: form,
+    });
+    out = await r.json().catch(() => ({}));
+  } catch (e) {
+    console.error('slipok unreachable', e?.message);
+    return fail(502, 'ติดต่อระบบตรวจสลิปไม่ได้ กรุณาลองใหม่ในอีกสักครู่');
+  }
   const slipData = out.data;
   if (!r.ok || !slipData?.success || !slipData.transRef) {
-    const msg = { 1012: 'สลิปนี้เคยใช้แล้ว หากยังไม่ได้ลิงก์ กรุณาติดต่อร้านทางไลน์', 1013: 'ยอดโอนในสลิปไม่ตรงกับราคา', 1014: 'บัญชีผู้รับในสลิปไม่ใช่บัญชีร้าน' }[out.code];
-    return fail(402, msg || 'ตรวจสลิปไม่ผ่าน กรุณาลองใหม่หรือติดต่อร้านทางไลน์');
+    console.error('slipok rejected', r.status, out.code, out.message); // ดูได้ใน Vercel > Logs
+    const shop = 'ระบบตรวจสลิปของร้านขัดข้อง กรุณาติดต่อร้านทางไลน์พร้อมสลิป';
+    const msg = {
+      1001: shop, 1002: shop, 1003: shop, 1004: shop,
+      1005: 'ไฟล์ที่แนบไม่ใช่รูปภาพ', 1006: 'รูปสลิปไม่ถูกต้อง', 1007: 'ไม่พบ QR ในรูป กรุณาแนบรูปสลิปที่เห็น QR ชัดเจน', 1008: 'QR ในรูปไม่ใช่ QR ของสลิปโอนเงิน',
+      1009: out.message, 1010: out.message, 1011: 'QR ในสลิปหมดอายุหรือไม่พบรายการโอน',
+      1012: 'สลิปนี้เคยใช้แล้ว หากยังไม่ได้ลิงก์ กรุณาติดต่อร้านทางไลน์', 1013: 'ยอดโอนในสลิปไม่ตรงกับราคา', 1014: 'บัญชีผู้รับในสลิปไม่ใช่บัญชีร้าน',
+    }[out.code] || 'ตรวจสลิปไม่ผ่าน กรุณาลองใหม่หรือติดต่อร้านทางไลน์';
+    return fail(402, `${msg} (รหัส ${out.code || 'HTTP ' + r.status})`);
   }
   if (Number(slipData.amount) !== due) return fail(402, 'ยอดโอนในสลิปไม่ตรงกับราคา');
 
