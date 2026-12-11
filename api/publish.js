@@ -11,17 +11,17 @@ const video = v => /^[\w-]{11}$/.test(v) ? v : '';
 const quiz = v => (Array.isArray(v) ? v : []).slice(0, 5)
   .map(q => ({ q: text(q?.q, 120), a: list(q?.a, 4, 60), c: parseInt(q?.c) }))
   .filter(q => q.q && q.a.length >= 3 && q.c >= 0 && q.c < q.a.length);
-// แพ็กเกจเทมเพลต: 10 ไฟล์ วิดีโอ 2 คลิป ไม่มีฉาก 3D และโทนสีเอง (หลังบ้านไม่จำกัด)
+// แพ็กเกจเทมเพลต: 10 ไฟล์ วิดีโอ 2 คลิป ไม่มีเพลง ฉาก 3D และโทนสีเอง (หลังบ้านไม่จำกัด)
 function clean(d = {}, admin = false) {
   let videos = 0;
   return {
     occasion: OCCASIONS.includes(d.occasion) ? d.occasion : 'birthday',
-    features: FEATURES.filter(f => Array.isArray(d.features) && d.features.includes(f) && (admin || !IS3D.includes(f))),
+    features: FEATURES.filter(f => Array.isArray(d.features) && d.features.includes(f) && (admin || (!IS3D.includes(f) && f !== 'musicplayer'))),
     color: admin && /^#[0-9a-f]{6}$/i.test(d.color) ? d.color : '', pleas: list(d.pleas, 20, 40),
     to: text(d.to, 40), from: text(d.from, 40), title: text(d.title, 80),
     message: text(d.message, 1500),
     date: date(d.date), target: date(d.target), targetLabel: text(d.targetLabel, 60),
-    youtube: video(d.youtube), clip: video(d.clip),
+    youtube: admin ? video(d.youtube) : '', clip: video(d.clip),
     password: text(d.password, 20).replace(/\D/g, '').slice(0, 8), hint: text(d.hint, 80),
     age: Math.min(120, Math.max(0, parseInt(d.age) || 0)),
     words: list(d.words, 9, 20), cards: list(d.cards, 6, 80), notes: list(d.notes, 8, 200),
