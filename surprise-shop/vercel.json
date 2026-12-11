@@ -1,1 +1,0 @@
-{ "rewrites": [{ "source": "/admin", "destination": "/index.html" }, { "source": "/s/:id", "destination": "/index.html" }] }
