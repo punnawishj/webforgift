@@ -2752,6 +2752,10 @@ if (ADMIN) {
     endText();
   };
   document.body.classList.add('admin');
+  // ข้อความจำกัดไฟล์ของหลังบ้าน (ข้อความใน HTML เป็นของแพ็กทำเอง)
+  document.querySelector('label[for="files"]').textContent = `รูปภาพ, GIF และวิดีโอ (หลังบ้านใส่ได้ถึง ${MAX_PHOTOS} ไฟล์)`;
+  $('#count').nextSibling.textContent = ' · GIF ไม่เกิน 5 MB · วิดีโอคลิปละไม่เกิน 20 MB · แพ็ก 89 ให้ลูกค้าได้ 30 รูป';
+  thumbs();
   const SLUG = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
   const slugHint = () => {
     const v = $('#slug').value = $('#slug').value.toLowerCase().replace(/\s+/g, '-');
