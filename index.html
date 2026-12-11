@@ -348,6 +348,8 @@ body.admin header.hero,body.admin nav .lineBtn,body.admin footer,body.admin #pro
 [data-plan] del{margin-right:2px}
 .pricegrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
 .pricegrid input{min-width:0;width:100%;margin:0}
+
+body:not(.admin) .custom-only{display:none}
 </style>
 </head>
 <body>
@@ -377,7 +379,7 @@ body.admin header.hero,body.admin nav .lineBtn,body.admin footer,body.admin #pro
   </section>
   <header class="hero">
     <h1>ทำเว็บ<span>เซอร์ไพรส์คนพิเศษ</span><br>ด้วยตัวเองในไม่กี่นาที</h1>
-    <p>เป่าเค้ก ตู้คีบ กล่องจุ่ม ต่อจิ๊กซอว์ ปลดรหัสลับ ใส่ข้อความ รูป และเพลง จ่ายผ่านพร้อมเพย์แล้วรับลิงก์ได้ทันที</p>
+    <p>เป่าเค้ก ตู้คีบ กล่องจุ่ม ต่อจิ๊กซอว์ ปลดรหัสลับ ใส่ข้อความและรูป จ่ายผ่านพร้อมเพย์แล้วรับลิงก์ได้ทันที</p>
     <a class="btn" href="#make">เริ่มสร้างเว็บ (ลองฟรี)</a>
   </header>
   <section>
@@ -402,7 +404,7 @@ body.admin header.hero,body.admin nav .lineBtn,body.admin footer,body.admin #pro
       <label for="files">รูปภาพ, GIF และวิดีโอ (สูงสุด 10 ไฟล์)</label><input id="files" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple>
       <div class="hint"><span id="count">0 / 10 รูป</span> · GIF ไม่เกิน 5 MB · วิดีโอไม่เกิน 2 คลิป คลิปละ 20 MB</div><div class="err" id="photoErr"></div>
       <div id="thumbs"></div>
-      <label for="yt">ลิงก์เพลงจาก YouTube</label><input id="yt" placeholder="https://youtu.be/..."><div class="hint" id="ytHint"></div>
+      <div class="custom-only"><label for="yt">ลิงก์เพลงจาก YouTube</label><input id="yt" placeholder="https://youtu.be/..."><div class="hint" id="ytHint"></div></div>
       <label>ลูกเล่นในเว็บ (เลือกประมาณ 5-7 อย่างกำลังสนุก)</label><div class="checks" id="checks"></div>
       <div data-for="lock"><label for="password">รหัสผ่าน (ตัวเลข)</label><input id="password" maxlength="8" inputmode="numeric" placeholder="ตัวเลข 4-8 หลัก เช่น 1402">
         <label for="hint">คำใบ้รหัส</label><input id="hint" maxlength="80" placeholder="เช่น วันที่เราเจอกันครั้งแรก"></div>
@@ -436,7 +438,7 @@ body.admin header.hero,body.admin nav .lineBtn,body.admin footer,body.admin #pro
   </section>
   <section id="price">
     <h2>ราคาและแพ็กเกจ</h2>
-    <div class="pricing"><div class="card plan"><h3>ทำเองตามเทมเพลต</h3><div class="price" data-plan="diy"><span class="price-n">49</span> บาท</div><ul><li>กรอกและจ่ายบนหน้าเว็บ ได้ลิงก์ทันที</li><li>ใส่รูป / GIF / วิดีโอได้ 10 ไฟล์</li></ul><a class="btn" href="#make">เริ่มทำเลย</a></div><div class="card plan"><h3>Custom เลือกสี</h3><div class="price" data-plan="color">189 บาท</div><ul><li>เลือกโทนสีได้</li><li>ใส่รูปได้ 30 รูป</li><li>เลือกลูกเล่นที่มีให้ได้</li><li>ได้รับใน 1-2 วัน</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a></div><div class="card plan"><h3>Custom จัดเต็ม</h3><div class="price" data-plan="full">329 บาท</div><ul><li>เลือกโทนสีได้</li><li>ใส่รูปได้ไม่จำกัด</li><li>กำหนดลูกเล่นเพิ่มเติมเองได้</li><li>ครีเอตเองได้ทั้งหมด</li><li>ทำตามคิว</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a></div><div class="card plan star"><div class="tag">พิเศษสุด</div><h3>Custom + พิพิธภัณฑ์ 3D</h3><div class="price" data-plan="d3">449 บาท</div><ul><li>ทุกอย่างในแบบ Custom จัดเต็ม</li><li>มีพิพิธภัณฑ์ 3D เดินจูงมือชมรูป</li><li>เลือกฉาก 3D อื่นได้ (สาดน้ำ ลอยกระทง จุดพลุ รับปริญญา)</li><li>ทำตามคิว</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a><button type="button" class="link" id="museumDemo">▶ ลองเดินพิพิธภัณฑ์</button></div></div>
+    <div class="pricing"><div class="card plan"><h3>ทำเองตามเทมเพลต</h3><div class="price" data-plan="diy"><span class="price-n">49</span> บาท</div><ul><li>กรอกและจ่ายบนหน้าเว็บ ได้ลิงก์ทันที</li><li>ใส่รูป / GIF / วิดีโอได้ 10 ไฟล์</li></ul><a class="btn" href="#make">เริ่มทำเลย</a></div><div class="card plan"><h3>Custom เลือกสี</h3><div class="price" data-plan="color">189 บาท</div><ul><li>เลือกโทนสีได้</li><li>ใส่รูปได้ 30 รูป</li><li>ใส่เพลงจาก YouTube ได้</li><li>เลือกลูกเล่นที่มีให้ได้</li><li>ได้รับใน 1-2 วัน</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a></div><div class="card plan"><h3>Custom จัดเต็ม</h3><div class="price" data-plan="full">329 บาท</div><ul><li>เลือกโทนสีได้</li><li>ใส่รูปได้ไม่จำกัด</li><li>ใส่เพลงจาก YouTube ได้</li><li>กำหนดลูกเล่นเพิ่มเติมเองได้</li><li>ครีเอตเองได้ทั้งหมด</li><li>ทำตามคิว</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a></div><div class="card plan star"><div class="tag">พิเศษสุด</div><h3>Custom + พิพิธภัณฑ์ 3D</h3><div class="price" data-plan="d3">449 บาท</div><ul><li>ทุกอย่างในแบบ Custom จัดเต็ม</li><li>มีพิพิธภัณฑ์ 3D เดินจูงมือชมรูป</li><li>เลือกฉาก 3D อื่นได้ (สาดน้ำ ลอยกระทง จุดพลุ รับปริญญา)</li><li>ทำตามคิว</li></ul><a class="btn line lineBtn" target="_blank" rel="noopener">สั่งทางไลน์</a><button type="button" class="link" id="museumDemo">▶ ลองเดินพิพิธภัณฑ์</button></div></div>
     <div class="card rush"><h3>⚡ ลัดคิว ได้รับภายในวัน +150 บาท</h3><p>บวกเพิ่มจากราคาแพ็กเกจที่สั่ง ทักไลน์เช็กคิวก่อนนะ หากวันไหนคิวเต็มร้านจะแจ้งล่วงหน้า</p><a class="btn line lineBtn" target="_blank" rel="noopener" style="margin-top:10px">เช็กคิวทางไลน์</a></div>
   </section>
   <section>
@@ -496,9 +498,9 @@ let photos = []; // {blob,url,caption,path}
 const T = (name, icon, color, title, on, words, cards) => ({ name, icon, color, title, on:on.split(' '), words:words.split('|'), cards:cards.split('|') });
 const OCC = {
   birthday:   T('วันเกิด','🎂','#ffe0ea','สุขสันต์วันเกิดนะ','candles calendar balloons scratch claw bouquet','สุข|สันต์|วัน|เกิด|รัก|นะ','ขอให้สุขภาพแข็งแรง|ขอให้สมหวังทุกเรื่อง|ขอให้ยิ้มได้ทุกวัน|ขอให้เราอยู่ด้วยกันนานๆ'),
-  anniversary:T('วันครบรอบ','💞','#d9d2ff','ครบรอบของเรา','lock elapsed musicplayer stamp jigsaw maze hold','รัก|เธอ|ที่|สุด|ใน|โลก','ชอบเวลาเธอยิ้ม|เธอรับฟังเสมอ|อยู่กับเธอแล้วสบายใจ|อยากมีเธอไปทุกปี'),
+  anniversary:T('วันครบรอบ','💞','#d9d2ff','ครบรอบของเรา','lock elapsed stamp jigsaw maze hold','รัก|เธอ|ที่|สุด|ใน|โลก','ชอบเวลาเธอยิ้ม|เธอรับฟังเสมอ|อยู่กับเธอแล้วสบายใจ|อยากมีเธอไปทุกปี'),
   proposal:   T('ขอเป็นแฟน','💘','#ffd6e0','มีเรื่องอยากถาม...','quiz polaroid bottle maze speedo propose','ชอบ|เธอ|นะ|รู้|ยัง|❤','ชอบรอยยิ้มของเธอ|คุยกับเธอแล้วมีความสุข|อยากดูแลเธอ|อยากเป็นคนพิเศษของเธอ'),
-  valentine:  T('วาเลนไทน์','🌹','#ffc9d2','สุขสันต์วันแห่งความรัก','musicplayer stamp shooter bouquet hold','รัก|นะ|คนดี|ของ|ฉัน|❤','เธอน่ารักที่สุด|ขอบคุณที่รักกัน|คิดถึงทุกวัน|อยู่ด้วยกันไปนานๆ'),
+  valentine:  T('วาเลนไทน์','🌹','#ffc9d2','สุขสันต์วันแห่งความรัก','stamp shooter bouquet hold','รัก|นะ|คนดี|ของ|ฉัน|❤','เธอน่ารักที่สุด|ขอบคุณที่รักกัน|คิดถึงทุกวัน|อยู่ด้วยกันไปนานๆ'),
   sorry:      T('จดหมายง้อแฟน','🥺','#ffeac2','ขอโทษนะ หายงอนได้ไหม','spam bottle shooter cards forgive','ขอ|โทษ|นะ|คิด|ถึง|มาก','จะฟังให้มากขึ้น|จะตอบแชตให้ไวขึ้น|เลี้ยงชาไข่มุก 1 แก้ว|ให้กอดได้ไม่จำกัด'),
   father:     T('วันเกิดพ่อ','👔','#d5e6f7','สุขสันต์วันเกิดครับพ่อ','candles watering polaroid tv bouquet','พ่อ|คือ|ฮีโร่|ของ|เรา|❤','ขอบคุณที่เหนื่อยเพื่อเรา|พ่อสอนให้ไม่ยอมแพ้|รักษาสุขภาพด้วยนะ|รักพ่อครับ'),
   mother:     T('วันเกิดแม่','🌷','#ffe3dc','สุขสันต์วันเกิดค่ะแม่','candles garland polaroid tv bouquet','แม่|คือ|บ้าน|ของ|เรา|❤','ขอบคุณที่ดูแลกันเสมอ|กับข้าวแม่อร่อยที่สุด|อยากให้แม่พักบ้าง|รักแม่นะ'),
@@ -538,6 +540,8 @@ const FEAT = {
 };
 // ฉาก 3D เป็นของแพ็กเกจ 3D ให้ติ๊กได้เฉพาะในหลังบ้าน
 const IS3D = ['museum', 'waterfight', 'loy3d', 'fireworks3d', 'grad3d'];
+// ลูกเล่นที่ติ๊กได้เฉพาะในหลังบ้าน: ฉาก 3D และเพลง (แพ็กเกจ custom)
+const CUSTOM_ONLY = [...IS3D, 'musicplayer'];
 // ลูกเล่นเฉพาะธีม (นอกนั้นใช้ได้ทุกธีม)
 const ONLY = { flashlight:'halloween', graveyard:'halloween', watergun:'songkran', waterfight:'songkran', garland:'mother', watering:'father', spam:'sorry', loy3d:'loykrathong', fireworks3d:'newyear anniversary', grad3d:'graduation', firecracker:'chinese', candles:'birthday father mother', shirt:'farewell', cap:'graduation', fireworks:'newyear anniversary', krathong:'loykrathong', pumpkin:'halloween', tree:'christmas', splash:'songkran', angpao:'chinese', forgive:'sorry', propose:'proposal valentine' };
 const featuresOf = o => Object.keys(FEAT).filter(f => !ONLY[f] || ONLY[f].split(' ').includes(o));
@@ -2458,7 +2462,7 @@ const readQuiz = () => [...document.querySelectorAll('.qa')].map(box => {
 const validQuiz = q => q.q && q.a.length >= 3 && q.c >= 0;
 const val = id => $('#' + id).value.trim();
 const current = () => ({ occasion, features:[...chosen], to:val('to'), title:val('title'), message:val('message'), from:val('from'),
-  date:val('date'), target:val('target'), targetLabel:val('targetLabel'), youtube:ytId(val('yt')), clip:ytId(val('clip')),
+  date:val('date'), target:val('target'), targetLabel:val('targetLabel'), youtube:ADMIN ? ytId(val('yt')) : '', clip:ytId(val('clip')),
   password:val('password').replace(/\D/g, ''), hint:val('hint'), age:Math.min(120, Math.max(0, parseInt(val('age')) || 0)),
   words:lines(val('words'), 9, 20), cards:lines(val('cards'), 6, 80), notes:lines(val('notes'), 8, 200), flowers:lines(val('flowers'), 8, 120), prizes:lines(val('prizes'), 8, 80),
   pleas:lines(val('pleas'), 20, 40), color:ADMIN && $('#useColor')?.checked ? $('#color').value : '', speedMsg:val('speedMsg'), ask:val('ask'), quiz:readQuiz().filter(validQuiz), photos });
@@ -2501,7 +2505,7 @@ $('#presetQ').onchange = e => { if (e.target.value !== '') { addQuestion(QUESTIO
 
 function setupForm() {
   const groups = {};
-  featuresOf(occasion).filter(f => ADMIN || !IS3D.includes(f)).forEach(f => (groups[FEAT[f][2]] ||= []).push(f));
+  featuresOf(occasion).filter(f => ADMIN || !CUSTOM_ONLY.includes(f)).forEach(f => (groups[FEAT[f][2]] ||= []).push(f));
   $('#checks').replaceChildren(...Object.entries(groups).flatMap(([name, list]) => [el('b', { textContent:name }), ...list.map(f => el('label', {},
     el('input', { type:'checkbox', checked:chosen.has(f), onchange:e => { e.target.checked ? chosen.add(f) : chosen.delete(f); if (e.target.checked) scene = f; toggles(); update(); } }), FEAT[f][0]))]));
   const o = OCC[occasion];
