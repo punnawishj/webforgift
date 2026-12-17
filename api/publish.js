@@ -4,7 +4,7 @@ import { env, sb, ready, isAdmin, readSettings, priceNow } from './_lib.js';
 const text = (v, max) => String(v ?? '').slice(0, max);
 const list = (v, n, max) => (Array.isArray(v) ? v : []).slice(0, n).map(x => text(x, max)).filter(Boolean);
 const OCCASIONS = ['birthday', 'anniversary', 'proposal', 'valentine', 'sorry', 'father', 'mother', 'farewell', 'graduation', 'newyear', 'loykrathong', 'halloween', 'christmas', 'songkran', 'chinese'];
-const FEATURES = ['lock', 'candles', 'countdown', 'calendar', 'elapsed', 'quiz', 'musicplayer', 'balloons', 'stamp', 'scratch', 'jigsaw', 'polaroid', 'tv', 'claw', 'blindbox', 'bottle', 'bouquet', 'maze', 'shooter', 'game', 'speedo', 'cards', 'hold', 'shirt', 'cap', 'fireworks', 'krathong', 'pumpkin', 'tree', 'splash', 'angpao', 'forgive', 'propose', 'museum', 'flashlight', 'graveyard', 'watergun', 'waterfight', 'garland', 'watering', 'spam', 'loy3d', 'fireworks3d', 'grad3d', 'firecracker'];
+const FEATURES = ['lock', 'candles', 'countdown', 'calendar', 'elapsed', 'quiz', 'musicplayer', 'balloons', 'stamp', 'scratch', 'jigsaw', 'polaroid', 'tv', 'claw', 'blindbox', 'bottle', 'bouquet', 'maze', 'shooter', 'game', 'speedo', 'cards', 'hold', 'shirt', 'cap', 'fireworks', 'krathong', 'pumpkin', 'tree', 'splash', 'angpao', 'forgive', 'propose', 'museum', 'flashlight', 'graveyard', 'ouija', 'watergun', 'waterfight', 'garland', 'watering', 'spam', 'loy3d', 'fireworks3d', 'grad3d', 'firecracker'];
 const IS3D = ['museum', 'waterfight', 'loy3d', 'fireworks3d', 'grad3d']; // เฉพาะแพ็กเกจ 3D (สร้างจากหลังบ้าน)
 const date = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
 const video = v => /^[\w-]{11}$/.test(v) ? v : '';
@@ -49,7 +49,7 @@ export default async function handler(req, res) {
     const id = slug || crypto.randomBytes(9).toString('base64url');
     const ins = await sb('/rest/v1/surprise_sites', { method: 'POST', body: JSON.stringify({ id, data: site, trans_ref: `shop-${id}`, amount: 0 }) });
     if (ins.status === 409) return fail(409, 'ชื่อลิงก์นี้ถูกใช้แล้ว กรุณาตั้งชื่ออื่น');
-    return ins.ok ? res.status(200).json({ id }) : fail(500, 'บันทึกเว็บไม่สำเร็จ');
+    return ins.ok ? res.status(200).json({ id, audio: !!site.audio, photos: site.photos.length }) : fail(500, 'บันทึกเว็บไม่สำเร็จ');
   }
   if (typeof slip !== 'string' || !slip) return fail(400, 'กรุณาแนบสลิป');
 
