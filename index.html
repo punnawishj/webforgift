@@ -39,6 +39,28 @@ section>h2{text-align:center;font-size:28px;margin-bottom:22px}
 .tpl{cursor:pointer;text-align:center;font:inherit;color:inherit}
 .tpl .sw{height:130px;border-radius:12px;margin-bottom:10px;display:grid;place-items:center;font-size:46px}
 .tpl[aria-pressed=true]{outline:3px solid var(--rose)}
+.ouija{position:relative;width:100%;max-width:340px;height:270px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#6b4423,#3b2312 80%);box-shadow:inset 0 0 0 5px #24140a,inset 0 0 40px #000a,0 14px 30px #0006;overflow:hidden;flex:none;color:#f1d9a8;font-family:Mitr,Mali,serif}
+.ouija.spooky{animation:ouflick 1s}@keyframes ouflick{20%{filter:brightness(.55)}40%{filter:brightness(1.3)}60%{filter:brightness(.7)}}
+.ouija .k{position:absolute;transform:translate(-50%,-50%);font-size:20px;opacity:.85;transition:color .2s,text-shadow .2s}
+.ouija .k.hot{color:#fff;text-shadow:0 0 12px #9bffd8,0 0 24px #9bffd8;opacity:1}
+.ouija .yn{font-size:23px;font-weight:700;letter-spacing:1px}
+.ouija .sun{position:absolute;left:50%;top:6%;transform:translateX(-50%);font-size:18px;opacity:.7;white-space:nowrap}
+.cup{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:3px solid #ffffffcc;background:radial-gradient(circle at 35% 30%,#ffffffcc,#bfe8ffaa 55%,#6fa8c866);box-shadow:0 8px 14px #0007,inset 0 0 14px #fff8;cursor:pointer;transition:left .85s cubic-bezier(.4,0,.2,1),top .85s cubic-bezier(.4,0,.2,1);display:grid;place-items:center;font-size:0;padding:0}
+.cup::after{content:'';width:16px;height:16px;border-radius:50%;border:2px solid #ffffffaa;background:#0003}
+.cup.idle{animation:cupidle 1.6s infinite}@keyframes cupidle{50%{box-shadow:0 0 22px #9bffd8aa,0 8px 14px #0007}}
+.ouimsg{min-height:64px;font-size:20px;font-family:Mitr,Mali;color:var(--fg);overflow-wrap:anywhere;animation:in .5s}
+.occs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.occ{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 14px 7px 8px;font:inherit;font-size:15px;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.occ:hover{transform:translateY(-2px);box-shadow:0 4px 12px #d6336c22}
+.occ .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:18px}
+.occ[aria-pressed=true]{outline:3px solid var(--rose);background:#fff0f5;font-weight:700}
+#subs{margin-top:22px;animation:in .35s}#subs[hidden]{display:none}
+#subs h3{text-align:center;margin-bottom:12px;font-size:20px}
+.subgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.sub{display:grid;gap:8px;align-content:start;text-align:left}.sub h4{font-size:17px}
+.sub .fl{display:flex;flex-wrap:wrap;gap:5px}.sub .fl span{background:#fff0f5;border-radius:99px;padding:2px 9px;font-size:12.5px}
+.sub .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sub[aria-selected=true]{outline:3px solid var(--rose)}
 .builder{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
 @media(max-width:800px){.builder{grid-template-columns:minmax(0,1fr)}}
 label{display:block;font-weight:600;margin:12px 0 4px}
@@ -399,8 +421,9 @@ body:not(.admin) .custom-only{display:none}
     </div>
   </section>
   <section id="make">
-    <h2>เลือกโอกาสพิเศษ</h2><p style="text-align:center;margin-bottom:16px">กด "ลองเล่นตัวอย่าง" เพื่อดูของจริง หรือกดการ์ดเพื่อเริ่มทำของคุณ</p>
-    <div class="grid" id="tpls"></div>
+    <h2>เลือกเทศกาลหรือโอกาสพิเศษ</h2><p style="text-align:center;margin-bottom:16px">กดเลือกเทศกาล แล้วเลือกเทมเพลตที่ชอบ ลองเล่นตัวอย่างได้ก่อนเริ่มทำ</p>
+    <div class="occs" id="tpls"></div>
+    <div id="subs" hidden><h3 id="subsT"></h3><div class="subgrid" id="subList"></div></div>
   </section>
   <section class="builder">
     <form id="form" class="card" onsubmit="return false">
@@ -425,7 +448,7 @@ body:not(.admin) .custom-only{display:none}
       <div data-for="tv"><label for="clip">ลิงก์คลิป YouTube สำหรับทีวี</label><input id="clip" placeholder="https://youtu.be/... (ตั้งเป็น Unlisted ได้)"><div class="hint" id="clipHint"></div></div>
       <div data-for="spam"><label for="pleas">ข้อความง้อที่จะเด้ง (บรรทัดละข้อความ ไม่ใส่ก็ได้)</label><textarea id="pleas" rows="4" placeholder="ขอโทษน้าาา&#10;หายงอนเถอะ"></textarea></div>
       <div data-for="balloons shirt"><label for="words">คำสั้นๆ ในลูกโป่ง / บนเสื้อ (บรรทัดละคำ สูงสุด 9)</label><textarea id="words" rows="3"></textarea></div>
-      <div data-for="cards tree graveyard"><label for="cards">ข้อความหลังการ์ด (บรรทัดละใบ สูงสุด 6)</label><textarea id="cards" rows="4"></textarea></div>
+      <div data-for="cards tree graveyard ouija"><label for="cards">ข้อความหลังการ์ด (บรรทัดละใบ สูงสุด 6)</label><textarea id="cards" rows="4"></textarea></div>
       <div data-for="bottle"><label for="notes">ข้อความในขวด (บรรทัดละแผ่น สูงสุด 8)</label><textarea id="notes" rows="3"></textarea></div>
       <div data-for="bouquet"><label for="flowers">ข้อความของดอกไม้ (บรรทัดละดอก สูงสุด 8)</label><textarea id="flowers" rows="4"></textarea></div>
       <div data-for="claw blindbox"><div class="hint">กล่องจุ่มจะสุ่มรูปที่คุณใส่ พร้อมคำบรรยายใต้รูปแต่ละใบ</div><label for="prizes">ข้อความรางวัลตู้คีบ / กล่องจุ่มเมื่อรูปไม่มีคำบรรยาย (บรรทัดละอัน)</label><textarea id="prizes" rows="3"></textarea></div>
@@ -516,7 +539,7 @@ const OCC = {
   graduation: T('วันรับปริญญา','🎓','#f3e6bd','ยินดีด้วยนะบัณฑิต','balloons stamp claw cap','เก่ง|มาก|ยินดี|ด้วย|ภูมิใจ|สุดๆ','เก่งมากที่ผ่านมาได้|อดนอนคุ้มแล้ว|ก้าวต่อไปสดใสแน่|ภูมิใจในตัวเธอ'),
   newyear:    T('วันปีใหม่','🎆','#cfd8ff','สวัสดีปีใหม่','countdown blindbox polaroid bottle fireworks','สุขสันต์|ปี|ใหม่|เฮง|รวย|ปัง','ขอให้สุขภาพดี|ขอให้เงินทองไหลมา|ขอให้งานราบรื่น|ขอให้เราได้เจอกันบ่อยๆ'),
   loykrathong:T('วันลอยกระทง','🪷','#ffe2b8','ลอยกระทงด้วยกันนะ','polaroid bottle krathong','ลอย|กระทง|ด้วย|กัน|นะ|❤','ขอให้ความทุกข์ลอยไป|ขอให้รักกันนานๆ|ขอให้โชคดี|ปีหน้ามาลอยด้วยกันอีก'),
-  halloween:  T('วันฮาโลวีน','🎃','#ffd2a6','Trick or Treat!','flashlight graveyard blindbox maze pumpkin','บู!|ขนม|หรือ|หลอก|น่ารัก|นะ','ให้ขนมเดี๋ยวนี้|ผีตัวนี้แอบชอบเธอ|คืนนี้ห้ามกลัว|กอดกันแก้กลัว'),
+  halloween:  T('วันฮาโลวีน','🎃','#ffd2a6','Trick or Treat!','flashlight graveyard ouija blindbox maze pumpkin','บู!|ขนม|หรือ|หลอก|น่ารัก|นะ','ให้ขนมเดี๋ยวนี้|ผีตัวนี้แอบชอบเธอ|คืนนี้ห้ามกลัว|กอดกันแก้กลัว'),
   christmas:  T('วันคริสต์มาส','🎄','#d6f0d2','Merry Christmas','countdown blindbox stamp bouquet tree','เมอร์|รี่|คริสต์|มาส|นะ|🎁','เป็นเด็กดีมาทั้งปี|ของขวัญคือหัวใจ|ขอให้อบอุ่น|อยากฉลองกับเธอ'),
   songkran:   T('วันสงกรานต์','💦','#c9efff','สุขสันต์วันสงกรานต์','balloons splash watergun polaroid','สงกรานต์|สุขใจ|ชุ่ม|ฉ่ำ|สนุก|นะ','ขอให้เย็นกายเย็นใจ|ขอให้โชคดีปีใหม่ไทย|อย่าเล่นจนเป็นหวัด|รดน้ำขอพรกัน'),
   chinese:    T('วันตรุษจีน','🧧','#ffd0c4','ซินเจียยู่อี่ ซินนี้ฮวดไช้','blindbox claw firecracker angpao','เฮง|เฮง|รวย|รวย|ปัง|มาก','ค้าขายร่ำรวย|สุขภาพแข็งแรง|การงานก้าวหน้า|เงินทองไหลมา')
@@ -525,7 +548,7 @@ const OCC = {
 // ---------- ลูกเล่น: ชื่อในฟอร์ม ชื่อปุ่มตัวอย่าง หมวด (เรียงตามลำดับที่แสดงจริง) ----------
 const FEAT = {
   museum:['🖼️ พิพิธภัณฑ์ 3D เดินจูงมือ (แพ็กเกจ 399)','พิพิธภัณฑ์ 3D','รูปภาพ'],
-  flashlight:['🔦 ส่องไฟฉายหาผี','บ้านผีสิง','เกม'], graveyard:['🪦 สุสานเที่ยงคืน','สุสาน','ข้อความลับ'],
+  flashlight:['🔦 ส่องไฟฉายหาผี','บ้านผีสิง','เกม'], graveyard:['🪦 สุสานเที่ยงคืน','สุสาน','ข้อความลับ'], ouija:['👻 ผีถ้วยแก้ว (ให้ผีมาตอบ)','ผีถ้วยแก้ว','เกม'],
   watergun:['🔫 ปืนฉีดน้ำ','ปืนฉีดน้ำ','เกม'], waterfight:['💦 สงครามน้ำ 3D','สาดน้ำ 3D','เกม'],
   garland:['🤍 ร้อยพวงมาลัยให้แม่','พวงมาลัย','ฉากจบ'], watering:['🌼 รดน้ำต้นไม้สีเหลืองให้พ่อ','รดน้ำ','ฉากจบ'], spam:['📱 ข้อความง้อเด้งเต็มจอ','ง้อรัวๆ','ฉากจบ'],
   loy3d:['🏮 เที่ยวงานลอยกระทง 3D','ลอยกระทง 3D','ฉากจบ'], fireworks3d:['🎇 เดินเล่นจุดพลุ 3D','พลุ 3D','ฉากจบ'], grad3d:['🏛️ เดินรับปริญญา โยนหมวก 3D','รับปริญญา 3D','ฉากจบ'],
@@ -551,7 +574,7 @@ const IS3D = ['museum', 'waterfight', 'loy3d', 'fireworks3d', 'grad3d'];
 // ลูกเล่นที่ติ๊กได้เฉพาะในหลังบ้าน: ฉาก 3D และเพลง (แพ็กเกจ custom)
 const CUSTOM_ONLY = [...IS3D, 'musicplayer'];
 // ลูกเล่นเฉพาะธีม (นอกนั้นใช้ได้ทุกธีม)
-const ONLY = { flashlight:'halloween', graveyard:'halloween', watergun:'songkran', waterfight:'songkran', garland:'mother', watering:'father', spam:'sorry', loy3d:'loykrathong', fireworks3d:'newyear anniversary', grad3d:'graduation', firecracker:'chinese', candles:'birthday father mother', shirt:'farewell', cap:'graduation', fireworks:'newyear anniversary', krathong:'loykrathong', pumpkin:'halloween', tree:'christmas', splash:'songkran', angpao:'chinese', forgive:'sorry', propose:'proposal valentine' };
+const ONLY = { flashlight:'halloween', graveyard:'halloween', ouija:'halloween', watergun:'songkran', waterfight:'songkran', garland:'mother', watering:'father', spam:'sorry', loy3d:'loykrathong', fireworks3d:'newyear anniversary', grad3d:'graduation', firecracker:'chinese', candles:'birthday father mother', shirt:'farewell', cap:'graduation', fireworks:'newyear anniversary', krathong:'loykrathong', pumpkin:'halloween', tree:'christmas', splash:'songkran', angpao:'chinese', forgive:'sorry', propose:'proposal valentine' };
 const featuresOf = o => Object.keys(FEAT).filter(f => !ONLY[f] || ONLY[f].split(' ').includes(o));
 
 const QUESTIONS = [
@@ -920,7 +943,7 @@ const SCENES = {
 };
 
 /* ---------- ตัวเล่นฉาก ---------- */
-const ORDER = ['lock','intro','candles','countdown','calendar','elapsed','quiz','musicplayer','flashlight','balloons','stamp','scratch','jigsaw','polaroid','museum','gallery','tv','claw','blindbox','bottle','graveyard','bouquet','maze','shooter','watergun','waterfight','game','speedo','cards','letter','hold','watering','garland','shirt','grad3d','cap','fireworks','fireworks3d','krathong','loy3d','pumpkin','tree','splash','firecracker','angpao','spam','forgive','propose','end'];
+const ORDER = ['lock','intro','candles','countdown','calendar','elapsed','quiz','musicplayer','flashlight','balloons','stamp','scratch','jigsaw','polaroid','museum','gallery','tv','claw','blindbox','bottle','graveyard','ouija','bouquet','maze','shooter','watergun','waterfight','game','speedo','cards','letter','hold','watering','garland','shirt','grad3d','cap','fireworks','fireworks3d','krathong','loy3d','pumpkin','tree','splash','firecracker','angpao','spam','forgive','propose','end'];
 const SCENE_NAME = s => ({ intro:'หน้าเปิด', gallery:'อัลบั้ม', letter:'จดหมาย', end:'ตอนจบ' })[s] || FEAT[s][1];
 const PHOTO = ['stamp','scratch','jigsaw','polaroid','museum'];
 const withDefaults = d => ({ photos:[], quiz:[], words:[], cards:[], notes:[], flowers:[], prizes:[], pleas:[], ...d });
@@ -1994,6 +2017,39 @@ Object.assign(SCENES, {
     c.append(h2('บ้านผีสิง 🕯️'), msg, cv, after, btn('ข้าม', x.next, 'link'));
   },
 
+  ouija(c, x) {
+    const msgs = or(x.d.cards, x.o.cards).slice(0, 4);
+    const qs = ['ใครแอบชอบเธออยู่?', 'คืนนี้ผีอยากบอกอะไร?', 'ใครน่ารักที่สุดในห้องนี้?', 'ผีมีเรื่องสุดท้ายจะบอก...'];
+    const L = 'กขคงจชดตทนบปพมยรลวสอ'.split(''), POS = {};
+    const board = div('ouija', el('span', { className:'sun', textContent:'🌙 ผีถ้วยแก้ว 🌙' }));
+    L.forEach((ch, i) => { const r = i < 10 ? 0 : 1, k = i % 10; POS[ch] = [11 + k * 8.8, 46 + r * 17]; board.append(el('span', { className:'k', textContent:ch, style:`left:${POS[ch][0]}%;top:${POS[ch][1]}%` })); });
+    POS.yes = [20, 24]; POS.no = [80, 24]; POS.home = [50, 84];
+    board.append(el('span', { className:'k yn', textContent:'ใช่', style:'left:20%;top:24%' }), el('span', { className:'k yn', textContent:'ไม่ใช่', style:'left:80%;top:24%' }));
+    const cup = el('button', { type:'button', className:'cup idle', ariaLabel:'วางนิ้วบนแก้ว' });
+    const go = k => { cup.style.left = POS[k][0] + '%'; cup.style.top = POS[k][1] + '%'; board.querySelectorAll('.k').forEach(e => e.classList.toggle('hot', (k === 'yes' && e.textContent === 'ใช่') || e.textContent === k)); };
+    go('home'); board.append(cup);
+    const q = p(qs[0]), out = div('ouimsg'), note = div('whisper', 'แตะแก้วเบาๆ แล้วรอดูว่าผีจะตอบอะไร...'), after = div('');
+    let round = 0, busy = false;
+    cup.onclick = () => {
+      if (busy || round >= msgs.length) return;
+      busy = true; cup.classList.remove('idle'); out.textContent = ''; note.textContent = 'ผีกำลังมา... อย่าปล่อยนิ้วนะ 👻'; sfx('ghost');
+      const path = []; let s = (round + 3) * 7919; for (let i = 0; i < 5; i++) { s = (s * 16807) % 2147483647; path.push(L[s % L.length]); }
+      path.push('yes'); path.push('home'); let step = 0;
+      const stop = x.every(() => {
+        go(path[step]); step++;
+        if (step === 1) board.classList.add('spooky');
+        if (step >= path.length) {
+          stop(); setTimeout(() => {
+            board.classList.remove('spooky'); out.textContent = '👻 ' + msgs[round]; sfx('ghost'); x.confetti('👻');
+            round++; busy = false;
+            if (round >= msgs.length) { note.textContent = 'ผีกลับไปนอนแล้ว...'; after.append(next(x)); }
+            else { q.textContent = qs[round % qs.length]; note.textContent = 'แตะแก้วเพื่อถามต่อ'; cup.classList.add('idle'); }
+          }, 900);
+        }
+      }, 850);
+    };
+    c.append(h2('ผีถ้วยแก้ว 🥛'), q, board, out, note, after);
+  },
   graveyard(c, x) {
     const notes = or(x.d.cards, x.o.cards).slice(0, 4), seen = new Set(), after = div('');
     const note = div('whisper', 'แตะป้ายหลุม... ถ้ากล้าพอ');
@@ -2533,27 +2589,50 @@ function setupForm() {
   toggles();
 }
 const toggles = () => document.querySelectorAll('[data-for]').forEach(n => n.hidden = !n.dataset.for.split(' ').some(f => chosen.has(f)));
-function pick(id) {
-  occasion = id; chosen = new Set(OCC[id].on); scene = 'intro';
-  document.querySelectorAll('.tpl').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === id));
+function pick(id, feats) {
+  occasion = id; chosen = new Set(feats || OCC[id].on); scene = 'intro';
+  document.querySelectorAll('.occ').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === id));
   setupForm(); update();
 }
-function openFull(d) {
+function openFull(d, opts) {
   const inner = el('div', { style:'height:100%' });
   const close = btn('ปิด', () => { stopPlay(inner); $('#full').hidden = true; $('#full').replaceChildren(); }, 'btn close');
-  $('#full').replaceChildren(inner, close); $('#full').hidden = false; play(inner, d);
+  $('#full').replaceChildren(inner, close); $('#full').hidden = false; play(inner, d, opts);
 }
 function sample(id) {
   const o = OCC[id];
   return demoFill({ ...withDefaults({}), occasion:id, features:o.on, to:'คนพิเศษ', title:o.title, message:'นี่คือตัวอย่างข้อความ ของจริงคุณเขียนได้ตามใจเลย\nขอบคุณที่อยู่ข้างกันเสมอนะ', from:'webforgift', age:5,
     photos:demoPhotos() });
 }
+const tplsOf = id => {
+  const o = OCC[id], ok = f => ADMIN || !CUSTOM_ONLY.includes(f);
+  const std = o.on.filter(ok), all = featuresOf(id).filter(ok);
+  const full = [...std, ...all.filter(f => !std.includes(f))].slice(0, 9);
+  const list = [{ name:'แบบครบเครื่อง ⭐', note:'แนะนำ', feats:std }];
+  if (std.length > 3) list.push({ name:'แบบสั้นกระชับ', note:'เปิดแล้วจบไว', feats:std.slice(0, 3) });
+  if (full.length > std.length) list.push({ name:'แบบจัดเต็ม', note:'ลูกเล่นเยอะสุด', feats:full });
+  return list;
+};
+let openOcc = '';
+function showSubs(id) {
+  const o = OCC[id]; openOcc = id;
+  document.querySelectorAll('.occ').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === id));
+  $('#subsT').textContent = o.icon + ' เทมเพลต' + o.name;
+  $('#subList').replaceChildren(...tplsOf(id).map(t => el('div', { className:'card sub' },
+    el('h4', { textContent:t.name }), el('div', { className:'hint', textContent:t.note + ' · ' + t.feats.length + ' ลูกเล่น' }),
+    el('div', { className:'fl' }, ...t.feats.map(f => el('span', { textContent:FEAT[f][0].replace(/\s*\(.*$/, '') }))),
+    el('div', { className:'row' }, btn('ใช้เทมเพลตนี้', () => { pick(id, t.feats); $('.builder').scrollIntoView({ behavior:'smooth' }); }, 'btn'),
+      btn('▶ ลองเล่น', () => openFull({ ...sample(id), features:t.feats }), 'btn alt')))));
+  $('#subs').hidden = false;
+  $('#subs').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
 Object.entries(OCC).forEach(([id, o]) => {
-  const card = btn('', () => { pick(id); $('.builder').scrollIntoView(); }, 'card tpl');
+  const card = btn('', () => showSubs(id), 'occ');
   card.dataset.id = id;
-  card.append(el('div', { className:'sw', textContent:o.icon, style:'background:' + o.color }), el('h3', { textContent:o.name }));
-  $('#tpls').append(el('div', { style:'display:grid;gap:6px;align-content:start' }, card, btn('▶ ลองเล่นตัวอย่าง', () => openFull(sample(id)), 'link')));
+  card.append(el('span', { className:'ic', textContent:o.icon, style:'background:' + o.color }), o.name);
+  $('#tpls').append(card);
 });
+
 
 function problem(d) {
   if (!d.to || !d.message) return 'กรุณากรอกชื่อผู้รับและข้อความก่อน';
@@ -2620,7 +2699,7 @@ $('#form').addEventListener('input', e => {
   if (['checkbox','file','select-one'].includes(e.target.type) && e.target.id !== 'useColor') return;
   clearTimeout(typing); typing = setTimeout(update, 250);
 });
-if ($('#museumDemo')) $('#museumDemo').onclick = () => openFull({ ...sample('anniversary'), features:['museum'] });
+if ($('#museumDemo')) $('#museumDemo').onclick = () => openFull({ ...sample('anniversary'), features:['museum'] }, { only:'museum' });
 $('#previewBtn').onclick = () => openFull(demoFill(current()));
 
 /* ---------- จ่ายเงินและรับลิงก์ ---------- */
@@ -2747,7 +2826,7 @@ function applySettings(s) {
   promoTimer = setInterval(tick, 1000); tick();
 }
 const THEME3D = { museum:'anniversary', waterfight:'songkran', loy3d:'loykrathong', fireworks3d:'newyear', grad3d:'graduation' };
-document.querySelectorAll('[data-3d]').forEach(b => b.onclick = () => openFull({ ...sample(THEME3D[b.dataset['3d']]), features:[b.dataset['3d']] }));
+document.querySelectorAll('[data-3d]').forEach(b => b.onclick = () => openFull({ ...sample(THEME3D[b.dataset['3d']]), features:[b.dataset['3d']] }, { only:b.dataset['3d'] }));
 
 /* ---------- QR สำหรับเปิดเว็บลูกค้า ---------- */
 function linkQr(box, url) {
@@ -2767,10 +2846,19 @@ function linkQr(box, url) {
 async function uploadAll() {
   for (const p of [...photos, ...(song ? [song] : [])]) {
     if (p.path) continue;
-    const u = await post('/api/upload-url', { type:p.blob.type });
-    const r = await fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/storage/v1' + u.url, { method:'PUT', headers:{ 'Content-Type':p.blob.type }, body:p.blob });
-    if (!r.ok) throw new Error('อัปโหลดไฟล์ไม่สำเร็จ กรุณาลองใหม่');
-    p.path = u.path;
+    let lastErr = '';
+    for (let tryNo = 0; tryNo < 3 && !p.path; tryNo++) { // ขอลิงก์อัปโหลดใหม่ทุกรอบ เพราะลิงก์ใช้ได้ครั้งเดียว
+      try {
+        const u = await post('/api/upload-url', { type:p.blob.type });
+        const r = await fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/storage/v1' + u.url, { method:'PUT', headers:{ 'Content-Type':p.blob.type }, body:p.blob });
+        if (r.ok) { p.path = u.path; break; }
+        const t = await r.text().catch(() => '');
+        lastErr = `HTTP ${r.status} ${t.slice(0, 160)}`;
+        if (r.status < 500 && r.status !== 429 && r.status !== 408) break; // ปัญหาที่ลองซ้ำก็ไม่หาย (ไฟล์ใหญ่/ชนิดไฟล์ไม่รองรับ)
+      } catch (err) { lastErr = err.message || String(err); }
+      await new Promise(res => setTimeout(res, 800 * (tryNo + 1)));
+    }
+    if (!p.path) throw new Error(`อัปโหลดไฟล์ไม่สำเร็จ: ${(p.name || p.blob.name || p.blob.type || 'ไฟล์')} (${(p.blob.size / 1048576).toFixed(1)} MB, ${p.blob.type || 'ไม่ทราบชนิด'}) [${lastErr}]`);
   }
 }
 if (ADMIN) {
