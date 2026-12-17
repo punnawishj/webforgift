@@ -982,8 +982,12 @@ function play(box, data, { only, unlocked } = {}) {
       // ในกรอบตัวอย่างจะเล่นเฉพาะตอนผู้ใช้กดปุ่มเล่นเอง
       if ((only && !asked) || !(d.audioUrl || d.youtube) || player.firstChild) return;
       if (d.audioUrl) { // ไฟล์เพลงที่แนบมา (ต้องเริ่มเล่นจากการแตะของผู้ใช้)
-        const song = el('audio', { src:d.audioUrl, loop:true });
-        player.append(song); song.play().catch(() => {});
+        const song = el('audio', { src:d.audioUrl, loop:true, preload:'auto', playsInline:true });
+        const tapBtn = btn('🎵 แตะเพื่อเล่นเพลง', () => song.play().then(() => tapBtn.remove()).catch(() => { tapBtn.textContent = '🎵 เล่นเพลงไม่ได้ ลองกดอีกครั้ง'; }), 'btn alt');
+        tapBtn.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;padding:8px 18px;font-size:14px';
+        player.append(song);
+        song.play().catch(() => player.append(tapBtn)); // เบราว์เซอร์บางตัวบล็อกเสียงอัตโนมัติ ให้ผู้ชมแตะเปิดเอง
+        song.onerror = () => { tapBtn.remove(); player.append(el('span', { textContent:'โหลดไฟล์เพลงไม่สำเร็จ', style:'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:13px;opacity:.7' })); };
         return;
       }
       const note = location.protocol.startsWith('http') ? 'ไม่ได้ยินเพลง? เปิดใน YouTube ↗' : 'เปิดจากไฟล์อาจเล่นไม่ได้ · เปิดใน YouTube ↗';
@@ -2924,8 +2928,13 @@ if (ADMIN) {
     try {
       await api({ action:'check' });
       await uploadAll();
-      const { id } = await post('/api/publish', { adminToken:token, slug, data:{ ...current(), audio:song?.path || '', photos:photos.map(p => ({ path:p.path, caption:p.caption })) } });
+      const res = await post('/api/publish', { adminToken:token, slug, data:{ ...current(), audio:song?.path || '', photos:photos.map(p => ({ path:p.path, caption:p.caption })) } });
+      const id = res.id;
       err.textContent = '';
+      const warns = [];
+      if (slug && id !== slug) warns.push('ชื่อท้ายลิงก์ที่ตั้งไม่ถูกใช้ (ฝั่งเซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่า ให้อัปโหลดโฟลเดอร์ api ใหม่ทั้งหมดแล้ว Redeploy)');
+      if (song && res.audio === false) warns.push('เพลงไม่ถูกบันทึก (ฝั่งเซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่า ให้อัปโหลดโฟลเดอร์ api ใหม่ทั้งหมดแล้ว Redeploy)');
+      if (warns.length) err.textContent = '⚠️ ' + warns.join(' · ');
       $('#link').value = `${location.origin}/s/${id}`;
       $('#payLive').hidden = true; $('#payDemo').hidden = true; $('#paySend').hidden = true; $('#done').hidden = false; $('#payErr').textContent = '';
       linkQr($('#linkQr'), $('#link').value);
